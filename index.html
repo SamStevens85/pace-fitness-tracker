@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10252c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pace">
+  <meta name="description" content="Private manual fitness tracker: steps, nutrition, walks, gym and cardio sessions, weight and body measurements.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Pace · My Fitness Tracker</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div><div><strong>Pace</strong><small>PERSONAL FITNESS</small></div></div>
+      <div class="privacy-pill"><span class="privacy-dot"></span> Stored on this device</div>
+    </header>
+    <main id="main">
+      <section id="view-today" class="view active" aria-labelledby="today-title">
+        <div class="hero">
+          <div class="hero-text"><p class="eyebrow">YOUR DAILY CHECK-IN</p><h1 id="today-title">Make today count.</h1><p id="today-date" class="hero-subtitle"></p></div>
+          <div class="hero-orb" aria-hidden="true"><span>✳</span></div>
+          <div class="hero-bottom"><div><span class="hero-label">THIS WEEK'S GYM SESSIONS</span><div id="hero-gym" class="hero-number">0 <span>/ 3</span></div></div><div id="hero-gym-badge" class="hero-badge">On your way</div></div>
+          <div class="hero-track"><div id="hero-gym-progress"></div></div>
+          <p id="gym-week-range" class="hero-footnote"></p>
+        </div>
+        <div class="section-title"><div><p class="eyebrow dark">THE BIG PICTURE</p><h2>Today's dashboard</h2></div><button type="button" class="link-button" data-view="log">Edit today <span aria-hidden="true">↗</span></button></div>
+        <div id="today-metrics" class="metric-grid" aria-live="polite"></div>
+        <section class="surface measurements-dashboard" aria-labelledby="measurement-today-heading"><div class="chart-head"><div><p class="eyebrow dark">BODY PROGRESS</p><h2 id="measurement-today-heading">Latest measurements</h2></div><button type="button" class="link-button" data-view="log">Record ↗</button></div><p class="form-hint">Most recent recorded measurements (cm), even if measured on different days.</p><div id="today-measurements" class="measurement-grid"></div></section>
+        <div class="insight-card"><div class="insight-icon" aria-hidden="true">↗</div><div><h3>How's the week going?</h3><p id="week-insight"></p></div><button type="button" class="small-arrow" data-view="progress" aria-label="View weekly progress">→</button></div>
+      </section>
+      <section id="view-log" class="view" aria-labelledby="log-title" hidden>
+        <div class="page-heading"><p class="eyebrow dark">DAILY JOURNAL</p><h1 id="log-title">Log your day.</h1><p>Just the totals. Keep exercise details in Hevy.</p></div>
+        <form id="log-form" class="surface">
+          <label class="field full">Entry date<input id="entry-date" name="date" type="date" required></label>
+          <div class="form-grid">
+            <label class="field">Steps <span>count</span><input id="entry-steps" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 8500"></label>
+            <label class="field">Calories <span>kcal eaten</span><input id="entry-calories" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 1900"></label>
+            <label class="field">Protein <span>g</span><input id="entry-protein" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 120"></label>
+            <label class="field">Water <span>ml</span><input id="entry-water" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 2000"></label>
+            <label class="field">Weight <span>kg</span><input id="entry-weight" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="e.g. 72.5"></label>
+            <div class="field gym-field"><span class="field-name">Gym sessions <span>this day</span></span><div class="stepper"><button id="gym-minus" type="button" aria-label="Remove one gym session">−</button><output id="gym-count" aria-live="polite">0</output><button id="gym-plus" type="button" aria-label="Add one gym session">+</button></div></div>
+            <div class="field gym-field"><span class="field-name">Cardio sessions <span>no target</span></span><div class="stepper"><button id="cardio-minus" type="button" aria-label="Remove one cardio session">−</button><output id="cardio-count" aria-live="polite">0</output><button id="cardio-plus" type="button" aria-label="Add one cardio session">+</button></div></div>
+            <label class="field">Daily walk <span>minutes</span><input id="entry-walk" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 20"></label>
+          </div>
+          <section class="measurement-form" aria-labelledby="measurements-heading"><div class="measurement-form-head"><h2 id="measurements-heading">Body measurements</h2><span>cm · optional</span></div><p class="form-hint">Measure whenever you like. Leave blank when you haven’t measured; previous readings remain in your history.</p><div class="form-grid">
+            <label class="field">Left arm <span>cm</span><input id="measure-leftArm" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="—"></label>
+            <label class="field">Right arm <span>cm</span><input id="measure-rightArm" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="—"></label>
+            <label class="field">Bust <span>cm</span><input id="measure-bust" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="—"></label>
+            <label class="field">Under bust <span>cm</span><input id="measure-underBust" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="—"></label>
+            <label class="field">Stomach <span>cm</span><input id="measure-stomach" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="—"></label>
+            <label class="field">Hips <span>cm</span><input id="measure-hips" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="—"></label>
+            <label class="field">Left leg <span>cm</span><input id="measure-leftLeg" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="—"></label>
+            <label class="field">Right leg <span>cm</span><input id="measure-rightLeg" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="—"></label>
+          </div></section>
+          <label class="field full">Notes <span>optional</span><textarea id="entry-notes" rows="4" maxlength="2000" placeholder="Energy, mood, wins, anything worth remembering…"></textarea></label>
+          <p class="form-hint">Blank fields are unrecorded, not zero. New daily entries default to zero gym and cardio sessions; walks are recorded in minutes against a 20-minute starter goal. Measurements are in centimetres and summarised monthly.</p>
+          <div class="form-actions"><button type="submit" class="primary-button">Save daily entry <span aria-hidden="true">✓</span></button><button id="delete-entry" type="button" class="text-danger" hidden>Delete this entry</button></div>
+        </form>
+        <p id="entry-status" class="entry-status" role="status"></p>
+      </section>
+      <section id="view-progress" class="view" aria-labelledby="progress-title" hidden>
+        <div class="page-heading"><p class="eyebrow dark">THE LONG VIEW</p><h1 id="progress-title">Your progress.</h1><p>Little actions, added up over time.</p></div>
+        <div class="progress-controls"><div class="segmented" role="group" aria-label="Progress period"><button type="button" id="period-week" class="selected" aria-pressed="true">Week</button><button type="button" id="period-month" aria-pressed="false">Month</button></div><div class="date-nav"><button id="period-prev" type="button" aria-label="Previous period">‹</button><span id="period-label"></span><button id="period-next" type="button" aria-label="Next period">›</button></div></div>
+        <div id="progress-summary" class="summary-grid" aria-live="polite"></div>
+        <div class="surface chart-surface"><div class="chart-head"><div><p class="eyebrow dark">PROGRESS TREND</p><h2 id="chart-title">Steps</h2></div><label class="chart-select-label" for="chart-metric">Metric <select id="chart-metric"><option value="steps">Steps</option><option value="water">Water</option><option value="calories">Calories</option><option value="protein">Protein</option><option value="gym">Gym sessions</option><option value="cardio">Cardio sessions</option><option value="walk">Daily walk</option><option value="weight">Weight</option><optgroup label="Body measurements (cm)"><option value="leftArm">Left arm</option><option value="rightArm">Right arm</option><option value="bust">Bust</option><option value="underBust">Under bust</option><option value="stomach">Stomach</option><option value="hips">Hips</option><option value="leftLeg">Left leg</option><option value="rightLeg">Right leg</option></optgroup></select></label></div><div id="chart" class="chart" aria-live="polite"></div><div id="chart-key" class="chart-key"></div><div id="measurement-months" class="measurement-month-list" hidden></div></div>
+        <div class="surface measurement-summary"><div class="gym-summary-top"><div><p class="eyebrow dark">MEASUREMENT HISTORY</p><h2>Body measurement changes</h2></div><span class="gym-emoji" aria-hidden="true">↘</span></div><p class="form-hint">Calendar-month summary: latest measurement and change from the previous recorded month, where available.</p><div id="measurement-progress" class="measurement-grid"></div></div>
+        <div class="surface gym-summary"><div class="gym-summary-top"><div><p class="eyebrow dark">CONSISTENCY</p><h2>Gym attendance</h2></div><span class="gym-emoji" aria-hidden="true">✳</span></div><div id="gym-history"></div><p class="form-hint">Your target is weekly (Monday–Sunday). Monthly gym totals do not imply a separate monthly target.</p></div>
+      </section>
+      <section id="view-goals" class="view" aria-labelledby="goals-title" hidden>
+        <div class="page-heading"><p class="eyebrow dark">MAKE IT YOURS</p><h1 id="goals-title">Goals &amp; data.</h1><p>Change your targets whenever you need to.</p></div>
+        <form id="goals-form" class="surface"><h2>Personal targets</h2><p class="form-hint">These are starter values, not health recommendations. Set targets that suit you.</p><div class="form-grid">
+          <label class="field">Steps <span>per day</span><input id="goal-steps" type="number" min="1" step="1" required></label>
+          <label class="field">Calories <span>daily maximum (kcal)</span><input id="goal-calories" type="number" min="1" step="1" required></label>
+          <label class="field">Protein <span>daily minimum (g)</span><input id="goal-protein" type="number" min="1" step="0.1" required></label>
+          <label class="field">Water <span>daily minimum (ml)</span><input id="goal-water" type="number" min="1" step="1" required></label>
+          <label class="field">Gym <span>sessions per week</span><input id="goal-gym" type="number" min="1" max="28" step="1" required></label>
+          <label class="field">Daily walk <span>minimum minutes per day</span><input id="goal-walk" type="number" min="1" step="1" required></label>
+          <label class="field">Weight goal <span>kg · optional</span><input id="goal-weight" type="number" min="0.1" step="0.1" placeholder="No goal set"></label>
+        </div><button type="submit" class="primary-button">Save targets <span aria-hidden="true">✓</span></button></form>
+        <div class="surface data-surface"><h2>Your data stays yours</h2><p>Entries live only in this browser on this device, with no account, ads or subscription. They do not sync automatically to other devices. Export a backup regularly; clearing website data or changing phones can erase local entries.</p><div class="data-actions"><button type="button" id="export-json" class="secondary-button">↓ Export backup (.json)</button><button type="button" id="export-csv" class="secondary-button">↓ Export spreadsheet (.csv)</button><label class="secondary-button file-label" for="import-json">↑ Restore backup (.json)</label><input id="import-json" type="file" accept=".json,application/json" class="visually-hidden"></div><p id="data-status" class="entry-status" role="status"></p></div>
+        <div class="surface about-surface"><h2>How it works</h2><p>Enter daily totals from your iPhone, MyFitnessPal and Hevy. Gym sessions count toward your weekly goal. Cardio sessions are an optional count with no target. Record daily walks in minutes against an editable minimum goal (20 minutes by default). Weight may be logged as often as you wish; all eight body measurements are in centimetres with monthly comparisons.</p></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Main navigation"><button type="button" class="nav-item active" data-view="today" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span>Today</button><button type="button" class="nav-item" data-view="log"><span class="nav-icon" aria-hidden="true">⊕</span>Daily log</button><button type="button" class="nav-item" data-view="progress"><span class="nav-icon" aria-hidden="true">▥</span>Progress</button><button type="button" class="nav-item" data-view="goals"><span class="nav-icon" aria-hidden="true">⚙</span>Goals</button></nav>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
